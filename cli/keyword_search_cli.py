@@ -1,7 +1,8 @@
 import argparse
 import json
 
-from lib.keyword_search import search
+from lib.index import InvertedIndex
+from lib.keyword_search import build_index, search
 
 
 def main() -> None:
@@ -11,6 +12,8 @@ def main() -> None:
     search_parser = subparsers.add_parser("search", help="Search movies using keywords")
     search_parser.add_argument("query", type=str, help="Search query")
 
+    build_parser = subparsers.add_parser("build", help="Build movie index")
+
     args = parser.parse_args()
 
     match args.command:
@@ -18,7 +21,11 @@ def main() -> None:
             print("Searching for:", args.query)
             results = search(args.query)
             for i, result in enumerate(results):
-                print(f"{i + 1}. {result['title']}")
+                print(f"{i + 1}. [{result['id']}] {result['title']}")
+        case "build":
+            print("Building index")
+            build_index()
+            print("Done!")
         case _:
             parser.print_help()
 

@@ -1,23 +1,23 @@
 from .utils import DEFAULT_SEARCH_LIMIT, Movie, load_movies, tokenize
+from .index import InvertedIndex
 
 
 def search(query: str, limit=DEFAULT_SEARCH_LIMIT) -> list[Movie]:
-    results = []
-    movies = load_movies()
+    result_ids = set()
+    index = InvertedIndex()
+    index.load()
     query_tokens = tokenize(query)
-    print(query_tokens)
-    for movie in movies:
-        title_tokens = tokenize(movie["title"])
-        match = False
-        for query_token in query_tokens:
-            for title_token in title_tokens:
-                if query_token in title_token:
-                    match = True
-                    results.append(movie)
-                    break
-            if match:
-                break
-
-        if len(results) >= limit:
+    for token in query_tokens:
+        match_ids = index.get_documents(token)
+        for match_id in match_ids:
+            if len(result_ids) < limit:
+                result_ids.add(match_id)
+        if len(result_ids) >= limit:
             break
-    return results
+    return [index.docmap[i] for i in result_ids]
+
+
+def build_index():
+    index = InvertedIndex()
+    index.build()
+    index.save()

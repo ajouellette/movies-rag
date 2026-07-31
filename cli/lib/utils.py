@@ -8,6 +8,7 @@ from nltk.stem import PorterStemmer
 DEFAULT_SEARCH_LIMIT = 5
 PROJECT_ROOT = path.dirname(path.dirname(path.dirname(__file__)))
 DATA_PATH = path.join(PROJECT_ROOT, "data", "movies.json")
+CACHE_PATH = path.join(PROJECT_ROOT, "cache")
 STOPWORDS_PATH = path.join(PROJECT_ROOT, "data", "stopwords.txt")
 
 
