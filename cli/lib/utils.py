@@ -40,5 +40,12 @@ def tokenize(s: str) -> list[str]:
     )
 
 
+def tokenize_single_term(s: str) -> str:
+    tokens = tokenize(s)
+    if len(tokens) != 1:
+        raise ValueError(f"{s} does not consist of a single token")
+    return tokens[0]
+
+
 with open(STOPWORDS_PATH) as f:
     STOPWORDS = remove_punctuation(f.read().lower()).splitlines()
