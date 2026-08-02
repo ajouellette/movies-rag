@@ -38,9 +38,31 @@ def get_tf(movie_id: int, term: str) -> int:
     return index.get_tf(movie_id, token)
 
 
-def get_idf(term: str) -> float:
+def get_bm25tf(movie_id: int, term: str) -> float:
     token = tokenize_single_term(term)
-    print(token)
     index = InvertedIndex()
     index.load()
-    return math.log((1 + len(index.docmap)) / (1 + len(index.get_documents(token))))
+    return index.get_bm25_tf(movie_id, token)
+
+
+def get_idf(term: str) -> float:
+    token = tokenize_single_term(term)
+    index = InvertedIndex()
+    index.load()
+    return index.get_idf(token)
+
+
+def get_bm25idf(term: str) -> float:
+    token = tokenize_single_term(term)
+    index = InvertedIndex()
+    index.load()
+    return index.get_bm25_idf(token)
+
+
+def bm25_search(
+    query: str, limit: int = DEFAULT_SEARCH_LIMIT
+) -> tuple[list[Movie], list[float]]:
+    index = InvertedIndex()
+    index.load()
+    results = index.bm25_search(query, limit=limit)
+    return [index.docmap[i] for i in results.keys()], list(results.values())
