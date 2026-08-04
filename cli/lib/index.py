@@ -77,13 +77,13 @@ class InvertedIndex:
             query_token
         )
 
-    def bm25_search(self, query: str, limit: int) -> dict[int, float]:
+    def search(self, query: str, score_fn, limit: int) -> dict[int, float]:
         query_tokens = tokenize(query)
         scores: dict[int, float] = dict()
         for doc_id in self.docmap.keys():
             scores[doc_id] = 0
             for token in query_tokens:
-                scores[doc_id] += self.bm25(doc_id, token)
+                scores[doc_id] += score_fn(doc_id, token)
         matches = sorted(scores, key=lambda i: scores[i], reverse=True)[:limit]
         return {i: scores[i] for i in matches}
 
