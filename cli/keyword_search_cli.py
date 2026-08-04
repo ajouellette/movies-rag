@@ -1,7 +1,5 @@
 import argparse
-import json
 
-from lib.index import InvertedIndex
 from lib.keyword_search import (
     bm25_search,
     build_index,

@@ -8,7 +8,6 @@ from .utils import (
     BM25_B,
     BM25_K1,
     CACHE_PATH,
-    PROJECT_ROOT,
     Movie,
     load_movies,
     tokenize,

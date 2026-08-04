@@ -1,10 +1,7 @@
-import math
-
 from .index import InvertedIndex
 from .utils import (
     DEFAULT_SEARCH_LIMIT,
     Movie,
-    load_movies,
     tokenize,
     tokenize_single_term,
 )
