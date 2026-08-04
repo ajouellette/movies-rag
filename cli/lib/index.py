@@ -85,7 +85,7 @@ class InvertedIndex:
             for token in query_tokens:
                 scores[doc_id] += score_fn(doc_id, token)
         matches = sorted(scores, key=lambda i: scores[i], reverse=True)[:limit]
-        return {i: scores[i] for i in matches}
+        return {i: scores[i] for i in matches if scores[i] > 0}
 
     def save(self) -> None:
         if not path.isdir(CACHE_PATH):

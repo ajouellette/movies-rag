@@ -30,6 +30,8 @@ def main() -> None:
                 print(
                     f"{i + 1}. ({movie['id']}) {movie['title']} - Score: {scores[i]:.2f}"
                 )
+            if len(movies) == 0:
+                print("No results found")
         case "build":
             print("Building index")
             build_index()
