@@ -14,6 +14,8 @@ def build_index():
 def search(
     query: str, score_method: str, limit=DEFAULT_SEARCH_LIMIT, **kwargs
 ) -> tuple[list[Movie], list[float]]:
+    if limit <= 0:
+        raise ValueError("limit must be > 0")
     index = InvertedIndex()
     index.load()
     match score_method:

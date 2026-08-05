@@ -5,11 +5,11 @@ from typing import TypedDict
 
 from nltk.stem import PorterStemmer
 
-DEFAULT_SEARCH_LIMIT = 5
 PROJECT_ROOT = path.dirname(path.dirname(path.dirname(__file__)))
 DATA_PATH = path.join(PROJECT_ROOT, "data", "movies.json")
 CACHE_PATH = path.join(PROJECT_ROOT, "cache")
 STOPWORDS_PATH = path.join(PROJECT_ROOT, "data", "stopwords.txt")
+DEFAULT_SEARCH_LIMIT = 5
 BM25_K1 = 1.5
 BM25_B = 0.75
 

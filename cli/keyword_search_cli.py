@@ -1,6 +1,7 @@
 import argparse
 
 from lib.keyword_search import build_index, search
+from lib.utils import DEFAULT_SEARCH_LIMIT
 
 
 def main() -> None:
@@ -19,13 +20,19 @@ def main() -> None:
         choices=["bm25", "tf-idf"],
         help="Method used to rank search results (default: %(default)s)",
     )
+    search_parser.add_argument(
+        "--limit",
+        type=int,
+        default=DEFAULT_SEARCH_LIMIT,
+        help="Max number of search results to return (default: %(default)s)",
+    )
 
     args = parser.parse_args()
 
     match args.command:
         case "search":
             print("Searching for:", args.query)
-            movies, scores = search(args.query, args.ranking)
+            movies, scores = search(args.query, args.ranking, limit=args.limit)
             for i, movie in enumerate(movies):
                 print(
                     f"{i + 1}. ({movie['id']}) {movie['title']} - Score: {scores[i]:.2f}"
